@@ -1,0 +1,109 @@
+@model OrderDetails
+@{
+    var order = Model.Order;
+    ViewData["Title"] = $"Заказ №{order.Id}";
+    string[] stages = ["Собирается", "В пути", "Можно забирать", "Получен"];
+}
+<a href="/Orders">← Мои заказы</a>
+<h1>Заказ №@order.Id</h1>
+<p class="muted">Оформлен @Local(order.CreatedAt) · Время Перми</p>
+@if (order.Status == "Отменён")
+{
+    <h2 class="danger">Заказ отменён</h2>
+}
+else
+{
+    <ol class="timeline" data-dispatch="@order.Dispatch.ToString("O")" data-arrival="@order.Arrival.ToString("O")" data-status="@order.Status">
+        @foreach (var stage in stages)
+        {
+            <li aria-current="@(stage == order.Status ? "step" : null)">@stage</li>
+        }
+    </ol>
+}
+<div class="split">
+    <section>
+        <h2>Товары</h2>
+        @foreach (var line in order.Lines)
+        {
+            <article class="row">
+                <a class="thumb" href="/Home/Details/@line.ProductId">
+                    <partial name="_Picture" model="new Picture(line.ProductId, line.Product.Tile, line.Product.Name)" />
+                </a>
+                <div class="grow">
+                    <strong>@line.Product.Name</strong>
+                    <p class="muted">@Money(line.UnitPrice) × @line.Quantity</p>
+                    @if (order.CanEdit)
+                    {
+                        <div class="actions">
+                            <form method="post" asp-action="Line" asp-route-id="@order.Id" asp-route-productId="@line.ProductId" class="actions">
+                                <input name="quantity" aria-label="Количество" type="number" value="@line.Quantity" required min="1" max="999" />
+                                <button class="quiet">Изменить</button>
+                            </form>
+                            @if (order.Lines.Count > 1)
+                            {
+                                <form method="post" asp-action="Line" asp-route-id="@order.Id" asp-route-productId="@line.ProductId">
+                                    <button name="quantity" value="0" class="link danger">Убрать</button>
+                                </form>
+                            }
+                        </div>
+                    }
+                </div>
+                <strong>@Money(line.UnitPrice * line.Quantity)</strong>
+            </article>
+        }
+        @if (order.CanEdit && Model.Products.Count > 0)
+        {
+            <details>
+                <summary>Добавить товар</summary>
+                <form method="post" asp-action="Line" asp-route-id="@order.Id" class="stack">
+                    <input type="hidden" name="add" value="true" />
+                    <label>Товар
+                        <select name="productId">
+                            @foreach (var item in Model.Products)
+                            {
+                                <option value="@item.Id">@item.Name · @Money(item.Price)</option>
+                            }
+                        </select>
+                    </label>
+                    <label>Количество<input type="number" name="quantity" value="1" required min="1" max="999" /></label>
+                    <button>Добавить к заказу</button>
+                </form>
+            </details>
+        }
+    </section>
+    <aside class="summary stack">
+        <strong class="status">@order.Status</strong>
+        @if (order.FinalStatus != "Отменён")
+        {
+            <strong>В ПВЗ @Local(order.Arrival)</strong>
+            <p>@order.Pickup</p>
+        }
+        <p>@order.Payment</p>
+        @if (order.Comment != null) { <p>@order.Comment</p> }
+        <div class="pair"><span>Доставка</span><span>@Money(order.Shipping)</span></div>
+        <div class="pair total"><strong>Итого</strong><strong>@Money(order.Total)</strong></div>
+        @if (order.CanEdit)
+        {
+            <details>
+                <summary>Изменить получение</summary>
+                <form method="post" asp-action="Edit" asp-route-id="@order.Id" class="stack">
+                    <partial name="_Delivery" model="Model.Form" />
+                    <button>Сохранить</button>
+                </form>
+            </details>
+            <form method="post" asp-action="Cancel" asp-route-id="@order.Id" data-confirm="Отменить заказ и вернуть товары на склад?">
+                <button class="link danger">Отменить заказ</button>
+            </form>
+        }
+        @if (order.Status == "Можно забирать")
+        {
+            <form method="post" asp-action="Receive" asp-route-id="@order.Id"><button>Я получил заказ</button></form>
+        }
+        @if (order.FinalStatus != null)
+        {
+            <form method="post" asp-action="Delete" asp-route-id="@order.Id" data-confirm="Удалить заказ из истории?">
+                <button class="link danger">Удалить из истории</button>
+            </form>
+        }
+    </aside>
+</div>

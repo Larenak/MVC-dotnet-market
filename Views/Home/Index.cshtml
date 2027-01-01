@@ -1,0 +1,77 @@
+@model Catalog
+@{
+    var filter = Model.Filter;
+    ViewData["Title"] = filter.Saved ? "Избранное" : filter.Q != null ? $"Поиск «{filter.Q}»" : filter.Category ?? "Все товары";
+    bool expanded = !ViewData.ModelState.IsValid || filter.Min.HasValue || filter.Max.HasValue || filter.Available;
+    string PageUrl(int page) => Url.Action("Index", new { filter.Q, filter.Category, filter.Min, filter.Max, filter.Sort, filter.Available, filter.Saved, page })!;
+}
+<nav class="categories" aria-label="Категории товаров"><partial name="_Categories" /></nav>
+<form method="get" action="/" class="toolbar">
+    <h1>@ViewData["Title"]</h1>
+    <div class="tools">
+        <button type="button" class="quiet" data-filter aria-expanded="@(expanded ? "true" : "false")" aria-controls="filters"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#filter"/></svg>Фильтры</button>
+        <label class="sort"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#sort"/></svg>
+            <select name="sort" aria-label="Сортировка" data-sort>
+                <option value="">Сначала новые</option>
+                <option value="asc" selected="@(filter.Sort == "asc")">Сначала дешевле</option>
+                <option value="desc" selected="@(filter.Sort == "desc")">Сначала дороже</option>
+            </select>
+        </label>
+    </div>
+    <div id="filters" class="filters" hidden="@(!expanded)">
+        <input type="hidden" name="q" value="@filter.Q" />
+        <input type="hidden" name="saved" value="@filter.Saved.ToString().ToLowerInvariant()" />
+        <label>Категория
+            <select name="category">
+                <option value="">Все категории</option>
+                @foreach (var category in Store.Categories.Keys)
+                {
+                    <option selected="@(category == filter.Category)">@category</option>
+                }
+            </select>
+        </label>
+        <label>Цена от, ₽<input type="number" step="0.01" min="0" name="min" value="@filter.Min" /></label>
+        <label>Цена до, ₽<input type="number" step="0.01" min="0" name="max" value="@filter.Max" /></label>
+        <label class="check"><input type="checkbox" name="available" value="true" checked="@filter.Available" /> В наличии</label>
+        <button>Применить</button>
+        <a class="btn quiet" href="/">Сбросить</a>
+    </div>
+</form>
+<div asp-validation-summary="All"></div>
+<section class="products">
+    @foreach (var item in Model.Items)
+    {
+        <article class="card">
+            <a href="/Home/Details/@item.Id" class="card-body">
+                <partial name="_Picture" model="item" />
+                <strong class="price">@Money(item.Price)</strong>
+                <span class="name">@item.Name</span>
+            </a>
+            <partial name="_Favorite" model="(item.Id, Model.Favorites.Contains(item.Id))" />
+            <partial name="_Buy" model="(item.Id, item.Quantity)" />
+        </article>
+    }
+</section>
+@if (Model.Items.Count == 0)
+{
+    <section class="empty">
+        <svg class="icon" aria-hidden="true"><use href="/images/icons.svg#box"/></svg>
+        <h2>@(filter.Saved ? "В избранном пока пусто" : filter.Q != null || filter.Category != null || expanded ? "Ничего не найдено" : "В каталоге пока нет товаров")</h2>
+        @if (filter.Q != null || filter.Category != null || expanded || filter.Saved)
+        {
+            <a href="/">Показать все товары</a>
+        }
+        else
+        {
+            <a href="/Seller/Product">Разместить товар</a>
+        }
+    </section>
+}
+@if (Model.Pages > 1)
+{
+    <nav class="actions">
+        @if (filter.Page > 1) { <a href="@PageUrl(filter.Page - 1)">← Назад</a> }
+        <span>@filter.Page из @Model.Pages</span>
+        @if (filter.Page < Model.Pages) { <a href="@PageUrl(filter.Page + 1)">Дальше →</a> }
+    </nav>
+}

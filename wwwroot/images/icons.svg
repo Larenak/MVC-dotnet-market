@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-10H6M10 20a1 1 0 1 1-2 0 1 1 0 0 1 2 0m10 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21a8 7 0 0 1 16 0"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8a5.5 5.5 0 0 1 10-3 5.5 5.5 0 0 1 10 3c0 6-7 10-10 13Z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path d="M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0m7 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/></symbol>
+  <symbol id="headphones" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 14q0-2 2-2h3v9H6q-3 0-3-3zM21 14q0-2-2-2h-3v9h2q3 0 3-3z"/></symbol>
+  <symbol id="shirt" viewBox="0 0 24 24"><path d="M8 3a4 4 0 0 0 8 0l6 4-2 5-3-1v10H7V11l-3 1-2-5z"/></symbol>
+  <symbol id="shoe" viewBox="0 0 24 24"><path d="M3 9q2 2 5 0l2-3 6 6 5 2q2 1 1 5H3z M3 16h18 M12 9l-2 2m5 0-2 2"/></symbol>
+  <symbol id="lamp" viewBox="0 0 24 24"><path d="M3 13a9 9 0 0 1 18 0ZM12 13v8M7 21h10M18 13v4"/></symbol>
+  <symbol id="sport" viewBox="0 0 24 24"><path d="M6 4l14 14m-4 2 4-4m-7 2 5-5M4 8l4-4M6 11l5-5M2 6l4-4m12 20 4-4"/></symbol>
+  <symbol id="beauty" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM9 10V6h6v4M8 3h8v3H8zM10 14h4v3h-4z"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3zM9 10V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="bear" viewBox="0 0 24 24"><path d="M5 9a4 4 0 1 1 5-5h4a4 4 0 1 1 5 5 8 8 0 1 1-14 0ZM9 11v1m6-1v1m-4 3h2l-1 1z"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="sort" viewBox="0 0 24 24"><path d="M7 20V4L3 8m14-4v16l4-4"/></symbol>
+</svg>

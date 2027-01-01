@@ -1,0 +1,40 @@
+@model ProductForm
+@{
+    bool create = Model.Version == 0;
+    ViewData["Title"] = create ? "Новый товар" : "Редактирование товара";
+}
+<section class="editor">
+    <a href="/Seller">← Мои товары</a>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" enctype="multipart/form-data" class="stack">
+        <div asp-validation-summary="All"></div>
+        <input type="hidden" asp-for="Version" />
+        <label>Название<input asp-for="Name" required maxlength="150" minlength="2" /></label>
+        <label>Категория
+            <select asp-for="Category" required>
+                <option value="">Выберите раздел</option>
+                @foreach (var category in Store.Categories.Keys)
+                {
+                    <option value="@category">@category</option>
+                }
+            </select>
+        </label>
+        <label>Описание<textarea asp-for="Description" rows="4" required maxlength="3000" minlength="3"></textarea></label>
+        <label>Фотография<input asp-for="Photo" type="file" accept="image/png,image/jpeg,image/webp" />
+            <small>JPEG, PNG или WebP до 2 МБ. Без нового файла изображение останется прежним.</small>
+        </label>
+        <div class="fields">
+            <label>Цена, ₽<input asp-for="Price" type="number" step="0.01" min="0.01" max="99999999" required /></label>
+            <label>Масса, г<input asp-for="Weight" min="1" max="1000000" required /></label>
+            <label>Гарантия, мес.<input asp-for="Warranty" min="0" max="360" required /></label>
+            <label>Страна производства<input asp-for="Country" minlength="2" maxlength="80" required /></label>
+        </div>
+        @if (create)
+        {
+            <h2>Первый склад</h2>
+            <label>Адрес<input asp-for="Address" required minlength="3" maxlength="180" /></label>
+            <label>Количество, шт.<input asp-for="Quantity" min="0" max="1000000" required /></label>
+        }
+        <button>@(create ? "Опубликовать" : "Сохранить товар")</button>
+    </form>
+</section>

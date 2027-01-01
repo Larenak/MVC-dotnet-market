@@ -1,0 +1,25 @@
+@inject CartSummary Cart
+@model (int Id, int Quantity)
+@if (User.IsInRole(nameof(Seller)))
+{
+    <a class="btn soft" href="/Home/Details/@Model.Id">Подробнее</a>
+}
+else if (Model.Quantity <= 0)
+{
+    <button disabled>Нет в наличии</button>
+}
+else if (User.Identity?.IsAuthenticated != true)
+{
+    <a class="btn" asp-controller="Account" asp-action="Login" asp-route-returnUrl="/Home/Details/@Model.Id"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#cart"/></svg>В корзину</a>
+}
+else if ((await Cart.GetAsync(User.AccountId())).ContainsKey(Model.Id))
+{
+    <a class="btn soft" href="/Cart">В корзине →</a>
+}
+else
+{
+    <form method="post" asp-controller="Cart" asp-action="Change" asp-route-id="@Model.Id">
+        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+        <button><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#cart"/></svg>В корзину</button>
+    </form>
+}

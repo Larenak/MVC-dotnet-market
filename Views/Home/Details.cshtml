@@ -1,0 +1,32 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    bool saved = ViewData["Favorite"] is true;
+    int quantity = Model.Stocks.Sum(stock => stock.Quantity);
+}
+<a asp-action="Index" asp-route-category="@Model.Category">← @Model.Category</a>
+<section class="detail">
+    <div class="visual">
+        <partial name="_Picture" model="new Picture(Model.Id, Model.Tile, Model.Name)" />
+        <partial name="_Favorite" model="(Model.Id, saved)" />
+    </div>
+    <div class="stack">
+        <h1>@Model.Name</h1>
+        <span class="muted">@Model.Seller.DisplayName · Артикул @Model.Id</span>
+        <strong class="price">@Money(Model.Price)</strong>
+        <div>В наличии @quantity шт.</div>
+        @if (!User.IsInRole(nameof(Seller)))
+        {
+            <partial name="_Buy" model="(Model.Id, quantity)" />
+        }
+        else if (User.AccountId() == Model.SellerId)
+        {
+            <a class="btn" href="/Seller/Product/@Model.Id">Изменить товар</a>
+        }
+        <h2>О товаре</h2>
+        <p class="description">@Model.Description</p>
+        <div class="pair"><span>Страна производства</span><strong>@Model.Country</strong></div>
+        <div class="pair"><span>Масса</span><strong>@Model.Weight г</strong></div>
+        <div class="pair"><span>Гарантия</span><strong>@(Model.Warranty == 0 ? "Нет" : $"{Model.Warranty} мес.")</strong></div>
+    </div>
+</section>

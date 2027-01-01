@@ -1,0 +1,33 @@
+@model ProfileForm
+@{
+    ViewData["Title"] = "Профиль";
+    bool seller = User.IsInRole(nameof(Seller));
+}
+<section class="narrow stack">
+    <h1>Профиль</h1>
+    <p>@(seller ? "Продавец" : "Покупатель") · С @Store.Local((DateTime)ViewData["Registered"]!)</p>
+    <div class="actions">
+        <a href="@(seller ? "/Seller" : "/Orders")">@(seller ? "Мои товары" : "Мои заказы")</a>
+        <a href="/Account/Login">Сменить аккаунт</a>
+        <form method="post" asp-action="Logout"><button class="quiet">Выйти</button></form>
+    </div>
+    <form method="post" class="stack">
+        <div asp-validation-summary="All"></div>
+        <label>@(seller ? "Название магазина" : "Имя")<input asp-for="Name" required maxlength="80" /></label>
+        <label>Электронная почта<input asp-for="Email" type="email" required maxlength="160" /></label>
+        <label>Телефон<input asp-for="Phone" type="tel" required /></label>
+        <details open="@(!ViewData.ModelState.IsValid)">
+            <summary>Сменить пароль</summary>
+            <label>Текущий пароль<input asp-for="CurrentPassword" autocomplete="current-password" /></label>
+            <label>Новый пароль<input asp-for="NewPassword" autocomplete="new-password" minlength="8" maxlength="100" /></label>
+        </details>
+        <button>Сохранить изменения</button>
+    </form>
+    <details>
+        <summary class="danger">Удалить аккаунт</summary>
+        <form asp-action="Delete" method="post" class="stack" data-confirm="Удалить аккаунт без возможности восстановления?">
+            <label>Подтвердите пароль<input name="password" type="password" required autocomplete="current-password" /></label>
+            <button class="danger">Удалить аккаунт</button>
+        </form>
+    </details>
+</section>

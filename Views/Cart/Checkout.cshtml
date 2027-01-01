@@ -1,0 +1,22 @@
+@model Checkout
+@{ ViewData["Title"] = "Оформление заказа"; }
+<a href="/Cart">← Корзина</a>
+<h1>Оформление заказа</h1>
+<form class="split" method="post">
+    <div class="stack">
+        <div asp-validation-summary="All"></div>
+        <input type="hidden" name="Quote" value="@Model.Form.Quote" />
+        <partial name="_Delivery" model="Model.Form" />
+        <h2>Состав заказа</h2>
+        @foreach (var row in Model.Items)
+        {
+            <div class="pair"><span>@row.Product.Name × @row.Quantity</span><strong>@Money(row.Product.Price * row.Quantity)</strong></div>
+        }
+    </div>
+    <aside class="summary stack">
+        <strong>В ПВЗ @Local(Model.Arrival)</strong>
+        <small>Ориентировочно, по времени Перми</small>
+        <partial name="_Totals" model="Model.Items" />
+        <button>Подтвердить заказ</button>
+    </aside>
+</form>

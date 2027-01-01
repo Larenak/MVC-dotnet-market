@@ -1,0 +1,13 @@
+@model Registration
+@{ ViewData["Title"] = "Регистрация"; }
+<section class="narrow stack">
+    <h1>Регистрация</h1>
+    <form method="post" class="stack">
+        <div asp-validation-summary="All"></div>
+        <partial name="_Credentials" model="Model" />
+        <label>Имя или название магазина<input asp-for="Name" required minlength="2" maxlength="80" autocomplete="name" /></label>
+        <label>Телефон<input asp-for="Phone" required type="tel" autocomplete="tel" placeholder="+79001234567" /></label>
+        <button>Зарегистрироваться</button>
+    </form>
+    <a asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]">Уже есть аккаунт? Войти</a>
+</section>

@@ -1,0 +1,4 @@
+@model List<CartItem>
+<div class="pair"><span>Товары, @Model.Sum(row => row.Quantity) шт.</span><span>@Money(Subtotal(Model))</span></div>
+<div class="pair"><span>Доставка</span><span>@Money(Shipping)</span></div>
+<div class="pair total"><strong>Итого</strong><strong>@Money(Subtotal(Model) + Shipping)</strong></div>

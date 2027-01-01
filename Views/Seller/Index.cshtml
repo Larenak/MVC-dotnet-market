@@ -1,0 +1,27 @@
+@model List<Card>
+@{ ViewData["Title"] = "Мои товары"; }
+<div class="toolbar">
+    <h1>Мои товары</h1>
+    <a class="btn" href="/Seller/Product"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#plus"/></svg>Добавить товар</a>
+</div>
+@if (Model.Count == 0)
+{
+    <section class="empty"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#box"/></svg><h2>Пока нет товаров</h2><p>После публикации товар появится в каталоге.</p></section>
+}
+@foreach (var item in Model)
+{
+    <article class="row">
+        <a class="thumb" href="/Home/Details/@item.Id"><partial name="_Picture" model="item" /></a>
+        <div class="grow">
+            <a class="title" href="/Home/Details/@item.Id">@item.Name</a>
+            <p>@Money(item.Price) · @item.Quantity шт.</p>
+        </div>
+        <div class="actions">
+            <a class="btn quiet" href="/Seller/Stocks/@item.Id">Склады</a>
+            <a class="btn soft" href="/Seller/Product/@item.Id">Изменить</a>
+            <form method="post" asp-action="Delete" asp-route-id="@item.Id" data-confirm="Удалить товар вместе с остатками и убрать его из корзин?">
+                <button class="link danger">Удалить</button>
+            </form>
+        </div>
+    </article>
+}

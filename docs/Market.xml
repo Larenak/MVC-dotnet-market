@@ -1,0 +1,694 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Market</name>
+    </assembly>
+    <members>
+        <member name="T:Market.Controllers.AccountController">
+            <summary>Регистрация, вход и управление собственным профилем.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.#ctor(Market.Data.MarketDbContext,Market.Services.CurrentAccount,Microsoft.AspNetCore.Identity.IPasswordHasher{Market.Models.Account})">
+            <summary>Регистрация, вход и управление собственным профилем.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Login(System.String)">
+            <summary>Запрашивает пароль и роль.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Login(Market.ViewModels.Credentials,System.String)">
+            <summary>Проверяет пароль именно выбранного профиля.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Register(System.String)">
+            <summary>Открывает форму нового профиля.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Register(Market.ViewModels.Registration,System.String)">
+            <summary>Создаёт независимую запись в выбранной роли.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Profile">
+            <summary>Открывает данные текущей учётной записи.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Profile(Market.ViewModels.ProfileForm)">
+            <summary>Сохраняет контактные данные и при запросе меняет пароль.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Delete(System.String)">
+            <summary>Удаляет профиль без зависимых заказов или товаров после проверки пароля.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Logout">
+            <summary>Завершает текущий сеанс.</summary>
+        </member>
+        <member name="M:Market.Controllers.AccountController.Denied">
+            <summary>Отказывает в доступе к кабинету другой роли.</summary>
+        </member>
+        <member name="T:Market.Controllers.CartController">
+            <summary>Постоянная корзина и оформление только для покупателя.</summary>
+        </member>
+        <member name="M:Market.Controllers.CartController.#ctor(Market.Data.MarketDbContext,Market.Services.OrderService)">
+            <summary>Постоянная корзина и оформление только для покупателя.</summary>
+        </member>
+        <member name="M:Market.Controllers.CartController.Index">
+            <summary>Показывает текущие цены и доступное количество.</summary>
+        </member>
+        <member name="M:Market.Controllers.CartController.Change(System.Int32,System.Nullable{System.Int32},System.String)">
+            <summary>Добавляет единицу товара или меняет абсолютное количество.</summary>
+        </member>
+        <member name="M:Market.Controllers.CartController.Checkout">
+            <summary>Формирует снимок корзины перед подтверждением.</summary>
+        </member>
+        <member name="M:Market.Controllers.CartController.Checkout(Market.ViewModels.DeliveryForm)">
+            <summary>Создаёт заказ и переходит к отслеживанию.</summary>
+        </member>
+        <member name="T:Market.Controllers.HomeController">
+            <summary>Общедоступная витрина с серверной фильтрацией и постраничным выводом.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.#ctor(Market.Data.MarketDbContext)">
+            <summary>Общедоступная витрина с серверной фильтрацией и постраничным выводом.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Index(Market.ViewModels.SearchFilter)">
+            <summary>Ищет товары, сохраняя фильтры в URL.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Categories">
+            <summary>Перечисляет все категории.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Details(System.Int32)">
+            <summary>Открывает карточку с актуальными остатками.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Image(System.Int32)">
+            <summary>Отдаёт фотографию с проверенным типом содержимого.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Favorite(System.Int32,System.String)">
+            <summary>Обновляет локальный список избранного.</summary>
+        </member>
+        <member name="M:Market.Controllers.HomeController.Error">
+            <summary>Показывает номер запроса без конфиденциальных данных.</summary>
+        </member>
+        <member name="T:Market.Controllers.MarketController">
+            <summary>Общие операции перехода и сообщения после перенаправления.</summary>
+        </member>
+        <member name="P:Market.Controllers.MarketController.UserId">
+            <summary>Код владельца текущего сеанса.</summary>
+        </member>
+        <member name="M:Market.Controllers.MarketController.ReturnTo(System.String)">
+            <summary>Возвращает только на локальные страницы.</summary>
+        </member>
+        <member name="M:Market.Controllers.MarketController.Warn(System.String)">
+            <summary>Передаёт объяснение на следующую страницу.</summary>
+        </member>
+        <member name="T:Market.Controllers.OrdersController">
+            <summary>Состав, получение и история заказов покупателя.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.#ctor(Market.Data.MarketDbContext,Market.Services.OrderService)">
+            <summary>Состав, получение и история заказов покупателя.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Index">
+            <summary>Показывает новые заказы первыми.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Details(System.Int32)">
+            <summary>Загружает один собственный заказ.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Edit(System.Int32,Market.ViewModels.DeliveryForm)">
+            <summary>Правит данные получения до передачи в доставку.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Line(System.Int32,System.Int32,System.Nullable{System.Int32},System.Boolean)">
+            <summary>Правит количество с одновременным обновлением складских резервов.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Cancel(System.Int32)">
+            <summary>Отменяет неотправленный заказ с возвратом всех резервов.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Receive(System.Int32)">
+            <summary>Фиксирует получение только после прибытия в ПВЗ.</summary>
+        </member>
+        <member name="M:Market.Controllers.OrdersController.Delete(System.Int32)">
+            <summary>Удаляет завершённый заказ вместе с его позициями.</summary>
+        </member>
+        <member name="T:Market.Controllers.SellerController">
+            <summary>Управление ассортиментом, складами и продажами только своего магазина.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.#ctor(Market.Data.MarketDbContext)">
+            <summary>Управление ассортиментом, складами и продажами только своего магазина.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Index">
+            <summary>Выводит собственные товары с суммарным остатком.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Product(System.Int32)">
+            <summary>Открывает форму нового или существующего товара.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Product(System.Int32,Market.ViewModels.ProductForm)">
+            <summary>Публикует товар с первым складом или сохраняет обновление.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Delete(System.Int32)">
+            <summary>Удаляет товар без зависимых позиций заказа.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Stocks(System.Int32)">
+            <summary>Список адресов и остатков выбранного товара.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Stock(System.Int32,System.Int32,Market.ViewModels.StockForm)">
+            <summary>Добавляет склад или правит свободный остаток на нём.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.DeleteStock(System.Int32,System.Int32)">
+            <summary>Удаляет остаток, если он не связан с отгрузкой.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Sales">
+            <summary>Выводит свои позиции заказов и их распределение.</summary>
+        </member>
+        <member name="M:Market.Controllers.SellerController.Transfer(System.Int32,System.Int32,System.Int32,System.Int32,System.Int32)">
+            <summary>Переносит часть или весь резерв на другой склад данного товара.</summary>
+        </member>
+        <member name="T:Market.Data.DemoCatalog">
+            <summary>Отдельное, однократное наполнение учебной витрины по команде --demo.</summary>
+        </member>
+        <member name="T:Market.Data.MarketDbContext">
+            <summary>Единица работы с предметной областью маркетплейса.</summary>
+        </member>
+        <member name="M:Market.Data.MarketDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{Market.Data.MarketDbContext})">
+            <summary>Единица работы с предметной областью маркетплейса.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Buyers">
+            <summary>Покупатели.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Sellers">
+            <summary>Продавцы.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Products">
+            <summary>Каталог.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Stocks">
+            <summary>Складские остатки.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Cart">
+            <summary>Корзины.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Orders">
+            <summary>Заказы.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Lines">
+            <summary>Позиции.</summary>
+        </member>
+        <member name="P:Market.Data.MarketDbContext.Allocations">
+            <summary>Складские резервы.</summary>
+        </member>
+        <member name="M:Market.Data.MarketDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Market.Migrations.InitialMarket">
+            <inheritdoc />
+        </member>
+        <member name="M:Market.Migrations.InitialMarket.Up(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Market.Migrations.InitialMarket.Down(Microsoft.EntityFrameworkCore.Migrations.MigrationBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="M:Market.Migrations.InitialMarket.BuildTargetModel(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <inheritdoc />
+        </member>
+        <member name="T:Market.Models.Account">
+            <summary>Общие реквизиты независимых учётных записей.</summary>
+        </member>
+        <member name="P:Market.Models.Account.Id">
+            <summary>Идентификатор записи.</summary>
+        </member>
+        <member name="P:Market.Models.Account.Email">
+            <summary>Почта в нижнем регистре, уникальная внутри роли.</summary>
+        </member>
+        <member name="P:Market.Models.Account.Name">
+            <summary>Имя человека или магазина.</summary>
+        </member>
+        <member name="P:Market.Models.Account.Phone">
+            <summary>Контактный телефон.</summary>
+        </member>
+        <member name="P:Market.Models.Account.PasswordHash">
+            <summary>Хеш пароля в формате ASP.NET Core Identity.</summary>
+        </member>
+        <member name="P:Market.Models.Account.RegisteredAt">
+            <summary>Время регистрации UTC.</summary>
+        </member>
+        <member name="P:Market.Models.Account.Stamp">
+            <summary>Метка для отзыва сеансов при изменении пароля.</summary>
+        </member>
+        <member name="T:Market.Models.Buyer">
+            <summary>Покупатель, которому принадлежат корзина и заказы.</summary>
+        </member>
+        <member name="T:Market.Models.Seller">
+            <summary>Продавец, размещающий собственные товары.</summary>
+        </member>
+        <member name="P:Market.Models.Seller.DisplayName">
+            <summary>Публичное название магазина с учётом ранее загруженных каталогов.</summary>
+        </member>
+        <member name="T:Market.Models.CartItem">
+            <summary>Выбранный товар без складского резерва.</summary>
+        </member>
+        <member name="P:Market.Models.CartItem.BuyerId">
+            <summary>Владелец.</summary>
+        </member>
+        <member name="P:Market.Models.CartItem.ProductId">
+            <summary>Артикул.</summary>
+        </member>
+        <member name="P:Market.Models.CartItem.Product">
+            <summary>Товар.</summary>
+        </member>
+        <member name="P:Market.Models.CartItem.Quantity">
+            <summary>Количество для оформления.</summary>
+        </member>
+        <member name="P:Market.Models.CartItem.Version">
+            <summary>Версия для параллельных изменений.</summary>
+        </member>
+        <member name="T:Market.Models.ErrorViewModel">
+            <summary>Номер запроса для сопоставления ошибки с журналом.</summary>
+        </member>
+        <member name="M:Market.Models.ErrorViewModel.#ctor(System.String)">
+            <summary>Номер запроса для сопоставления ошибки с журналом.</summary>
+        </member>
+        <member name="T:Market.Models.Order">
+            <summary>Заказ с фиксированной стоимостью и временем выдачи.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Id">
+            <summary>Номер заказа.</summary>
+        </member>
+        <member name="P:Market.Models.Order.BuyerId">
+            <summary>Владелец.</summary>
+        </member>
+        <member name="P:Market.Models.Order.CreatedAt">
+            <summary>Оформление по UTC.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Arrival">
+            <summary>Ожидаемая готовность по UTC.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Payment">
+            <summary>Способ оплаты при получении.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Pickup">
+            <summary>Адрес ПВЗ.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Comment">
+            <summary>Пожелание клиента.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Shipping">
+            <summary>Стоимость доставки.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Total">
+            <summary>Сумма с учётом доставки.</summary>
+        </member>
+        <member name="P:Market.Models.Order.FinalStatus">
+            <summary>Явный статус после отмены или выдачи.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Lines">
+            <summary>Зафиксированный состав заказа.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Version">
+            <summary>Версия заказа.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Dispatch">
+            <summary>Отправка в середине срока.</summary>
+        </member>
+        <member name="P:Market.Models.Order.CanEdit">
+            <summary>Можно ли ещё менять состав.</summary>
+        </member>
+        <member name="P:Market.Models.Order.Status">
+            <summary>Состояние с учётом текущего времени.</summary>
+        </member>
+        <member name="T:Market.Models.OrderLine">
+            <summary>Позиция с ценой на момент добавления.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.OrderId">
+            <summary>Номер заказа.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.Order">
+            <summary>Заказ.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.ProductId">
+            <summary>Артикул.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.Product">
+            <summary>Товар.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.Quantity">
+            <summary>Заказанное количество.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.UnitPrice">
+            <summary>Цена за единицу.</summary>
+        </member>
+        <member name="P:Market.Models.OrderLine.Allocations">
+            <summary>Распределение по складам.</summary>
+        </member>
+        <member name="T:Market.Models.Allocation">
+            <summary>Связь позиции с остатком, соответствующая свойствам товара на схеме.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.OrderId">
+            <summary>Номер заказа.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.ProductId">
+            <summary>Артикул.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.Line">
+            <summary>Позиция.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.StockId">
+            <summary>Код остатка.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.Stock">
+            <summary>Склад отправки.</summary>
+        </member>
+        <member name="P:Market.Models.Allocation.Quantity">
+            <summary>Зарезервированные единицы.</summary>
+        </member>
+        <member name="T:Market.Models.Product">
+            <summary>Карточка товара одного магазина.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Id">
+            <summary>Артикул.</summary>
+        </member>
+        <member name="P:Market.Models.Product.SellerId">
+            <summary>Владелец.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Seller">
+            <summary>Магазин.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Name">
+            <summary>Наименование.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Category">
+            <summary>Раздел каталога.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Description">
+            <summary>Описание.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Price">
+            <summary>Текущая цена в рублях.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Weight">
+            <summary>Масса в граммах.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Warranty">
+            <summary>Гарантия в месяцах.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Country">
+            <summary>Страна производства.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Photo">
+            <summary>Пользовательская фотография.</summary>
+        </member>
+        <member name="P:Market.Models.Product.PhotoType">
+            <summary>Тип загруженного изображения.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Tile">
+            <summary>Номер иллюстрации в демонстрационной сетке.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Stocks">
+            <summary>Доступные остатки.</summary>
+        </member>
+        <member name="P:Market.Models.Product.Version">
+            <summary>Версия строки PostgreSQL.</summary>
+        </member>
+        <member name="T:Market.Models.Stock">
+            <summary>Остаток конкретного товара на складе.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.Id">
+            <summary>Код остатка.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.ProductId">
+            <summary>Код товара.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.Product">
+            <summary>Товар.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.Address">
+            <summary>Адрес склада.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.Quantity">
+            <summary>Свободные единицы.</summary>
+        </member>
+        <member name="P:Market.Models.Stock.Version">
+            <summary>Версия для обнаружения параллельной продажи.</summary>
+        </member>
+        <member name="T:Market.Services.CartSummary">
+            <summary>Загружает один снимок количества товаров для карточек и общего меню в рамках запроса.</summary>
+        </member>
+        <member name="M:Market.Services.CartSummary.#ctor(Market.Data.MarketDbContext)">
+            <summary>Загружает один снимок количества товаров для карточек и общего меню в рамках запроса.</summary>
+        </member>
+        <member name="M:Market.Services.CartSummary.GetAsync(System.Guid)">
+            <summary>Возвращает количества по артикулам без загрузки фотографий и связей.</summary>
+        </member>
+        <member name="T:Market.Services.CurrentAccount">
+            <summary>Находит владельца сессии по идентификатору и роли в подписанном cookie.</summary>
+        </member>
+        <member name="M:Market.Services.CurrentAccount.#ctor(Market.Data.MarketDbContext)">
+            <summary>Находит владельца сессии по идентификатору и роли в подписанном cookie.</summary>
+        </member>
+        <member name="M:Market.Services.CurrentAccount.FindAsync(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Читает профиль с повторным использованием отслеживаемой записи.</summary>
+        </member>
+        <member name="M:Market.Services.CurrentAccount.ByEmailAsync(System.String,System.Boolean)">
+            <summary>Ищет электронную почту только в выбранной роли.</summary>
+        </member>
+        <member name="T:Market.Services.PrincipalExtensions">
+            <summary>Доступ к идентификатору текущего пользователя.</summary>
+        </member>
+        <member name="M:Market.Services.PrincipalExtensions.AccountId(System.Security.Claims.ClaimsPrincipal)">
+            <summary>Возвращает идентификатор или пустое значение для гостя.</summary>
+        </member>
+        <member name="T:Market.Services.OrderService">
+            <summary>Создаёт и изменяет заказ вместе с его резервами в рамках одной транзакции.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.#ctor(Market.Data.MarketDbContext,Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>Создаёт и изменяет заказ вместе с его резервами в рамках одной транзакции.</summary>
+        </member>
+        <member name="P:Market.Services.OrderService.Arrival">
+            <summary>Расчётное время выдачи в UTC.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.CartAsync(System.Guid)">
+            <summary>Читает корзину с остатками, необходимыми для оформления.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.PlaceAsync(System.Guid,System.Collections.Generic.List{Market.Models.CartItem},Market.ViewModels.DeliveryForm)">
+            <summary>Сверяет снимок и сохраняет заказ только при полном резервировании.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.FindAsync(System.Guid,System.Int32)">
+            <summary>Ограничивает доступ владельцем и загружает состав заказа.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.ChangeAsync(Market.Models.Order,System.Int32,System.Int32,System.Boolean)">
+            <summary>Добавляет, изменяет или удаляет позицию до отправки.</summary>
+        </member>
+        <member name="M:Market.Services.OrderService.SetDelivery(Market.Models.Order,Market.ViewModels.DeliveryForm)">
+            <summary>Копирует проверенные параметры выдачи.</summary>
+        </member>
+        <member name="T:Market.Services.StockService">
+            <summary>Поддерживает равенство количества позиции сумме складских резервов.</summary>
+        </member>
+        <member name="M:Market.Services.StockService.Release(Market.Models.OrderLine)">
+            <summary>Возвращает товар в свободный остаток и снимает распределение.</summary>
+        </member>
+        <member name="M:Market.Services.StockService.Resize(Market.Models.OrderLine,System.Int32)">
+            <summary>Уменьшает заказ с последних складов или резервирует доступные единицы по порядку.</summary>
+        </member>
+        <member name="M:Market.Services.StockService.Transfer(Market.Models.OrderLine,System.Int32,System.Int32,System.Int32)">
+            <summary>Перемещает резерв без изменения цены или общего количества.</summary>
+        </member>
+        <member name="T:Market.Services.Store">
+            <summary>Справочники и правила оформления в учебном магазине.</summary>
+        </member>
+        <member name="P:Market.Services.Store.Categories">
+            <summary>Названия разделов и ключи пиктограмм.</summary>
+        </member>
+        <member name="P:Market.Services.Store.Points">
+            <summary>Учебные адреса ПВЗ в Перми.</summary>
+        </member>
+        <member name="P:Market.Services.Store.Payments">
+            <summary>Способы оплаты на месте.</summary>
+        </member>
+        <member name="F:Market.Services.Store.Shipping">
+            <summary>Стоимость доставки в ПВЗ в рублях.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Money(System.Decimal)">
+            <summary>Формат суммы в рублях с копейками при необходимости.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Local(System.DateTime)">
+            <summary>Представление времени для ПВЗ Перми.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Valid(Market.ViewModels.DeliveryForm)">
+            <summary>Проверяет выбор по серверному справочнику.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Subtotal(System.Collections.Generic.IEnumerable{Market.Models.CartItem})">
+            <summary>Вычисляет сумму только по текущим ценам из БД.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Quote(System.Collections.Generic.IEnumerable{Market.Models.CartItem})">
+            <summary>Сравниваемый снимок артикулов, цен и количества. Для расчёта оплаты не используется.</summary>
+        </member>
+        <member name="M:Market.Services.Store.Cards(System.Linq.IQueryable{Market.Models.Product})">
+            <summary>Проекция без двоичных полей и без отдельных запросов для каждого остатка.</summary>
+        </member>
+        <member name="T:Market.Services.WriteTransaction">
+            <summary>Объединяет операции записи и защищает оформление заказов от конкурирующих изменений.</summary>
+        </member>
+        <member name="M:Market.Services.WriteTransaction.#ctor(Market.Data.MarketDbContext)">
+            <summary>Объединяет операции записи и защищает оформление заказов от конкурирующих изменений.</summary>
+        </member>
+        <member name="M:Market.Services.WriteTransaction.OnActionExecutionAsync(Microsoft.AspNetCore.Mvc.Filters.ActionExecutingContext,Microsoft.AspNetCore.Mvc.Filters.ActionExecutionDelegate)">
+            <summary>Откатывает операцию при конкурирующих изменениях, не повторяя действия пользователя.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Credentials">
+            <summary>Поля общего входа.</summary>
+        </member>
+        <member name="P:Market.ViewModels.Credentials.AsSeller">
+            <summary>Выбор кабинета продавца.</summary>
+        </member>
+        <member name="P:Market.ViewModels.Credentials.Email">
+            <summary>Электронная почта.</summary>
+        </member>
+        <member name="P:Market.ViewModels.Credentials.Password">
+            <summary>Пароль.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Registration">
+            <summary>Данные регистрации.</summary>
+        </member>
+        <member name="P:Market.ViewModels.Registration.Name">
+            <summary>Имя или название магазина.</summary>
+        </member>
+        <member name="P:Market.ViewModels.Registration.Phone">
+            <summary>Контактный номер.</summary>
+        </member>
+        <member name="T:Market.ViewModels.ProfileForm">
+            <summary>Изменяемые поля профиля.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProfileForm.Name">
+            <summary>Имя.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProfileForm.Email">
+            <summary>Почта.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProfileForm.Phone">
+            <summary>Телефон.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProfileForm.NewPassword">
+            <summary>Новый пароль.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProfileForm.CurrentPassword">
+            <summary>Подтверждение смены пароля.</summary>
+        </member>
+        <member name="F:Market.ViewModels.ProfileForm.PhonePattern">
+            <summary>Международный или национальный номер без разделителей.</summary>
+        </member>
+        <member name="T:Market.ViewModels.SearchFilter">
+            <summary>Параметры выдачи, сохраняемые в адресной строке.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Q">
+            <summary>Поисковый запрос.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Category">
+            <summary>Раздел.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Min">
+            <summary>Нижняя цена.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Max">
+            <summary>Верхняя цена.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Available">
+            <summary>Только в наличии.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Saved">
+            <summary>Избранное в браузере.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Sort">
+            <summary>Порядок сортировки.</summary>
+        </member>
+        <member name="P:Market.ViewModels.SearchFilter.Page">
+            <summary>Номер страницы.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Picture">
+            <summary>Ссылка на фотографию без загрузки двоичных данных вместе со списком.</summary>
+        </member>
+        <member name="M:Market.ViewModels.Picture.#ctor(System.Int32,System.Nullable{System.Int32},System.String)">
+            <summary>Ссылка на фотографию без загрузки двоичных данных вместе со списком.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Card">
+            <summary>Краткая карточка товара.</summary>
+        </member>
+        <member name="M:Market.ViewModels.Card.#ctor(System.Int32,System.Nullable{System.Int32},System.String,System.Decimal,System.Int32)">
+            <summary>Краткая карточка товара.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Catalog">
+            <summary>Страница каталога и применённые фильтры.</summary>
+        </member>
+        <member name="M:Market.ViewModels.Catalog.#ctor(Market.ViewModels.SearchFilter,System.Collections.Generic.List{Market.ViewModels.Card},System.Int32,System.Collections.Generic.HashSet{System.Int32})">
+            <summary>Страница каталога и применённые фильтры.</summary>
+        </member>
+        <member name="T:Market.ViewModels.Checkout">
+            <summary>Оформление с контрольным составом и ожидаемым временем выдачи.</summary>
+        </member>
+        <member name="M:Market.ViewModels.Checkout.#ctor(System.Collections.Generic.List{Market.Models.CartItem},Market.ViewModels.DeliveryForm,System.DateTime)">
+            <summary>Оформление с контрольным составом и ожидаемым временем выдачи.</summary>
+        </member>
+        <member name="T:Market.ViewModels.OrderDetails">
+            <summary>Заказ и варианты новых позиций.</summary>
+        </member>
+        <member name="M:Market.ViewModels.OrderDetails.#ctor(Market.Models.Order,System.Collections.Generic.List{Market.ViewModels.Card},Market.ViewModels.DeliveryForm)">
+            <summary>Заказ и варианты новых позиций.</summary>
+        </member>
+        <member name="T:Market.ViewModels.ProductForm">
+            <summary>Только разрешённые к изменению поля товара.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Name">
+            <summary>Наименование.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Category">
+            <summary>Название раздела.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Description">
+            <summary>Описание.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Price">
+            <summary>Стоимость.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Weight">
+            <summary>Масса в граммах.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Warranty">
+            <summary>Месяцы гарантии.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Country">
+            <summary>Страна.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Photo">
+            <summary>Новая фотография.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Address">
+            <summary>Первый склад.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Quantity">
+            <summary>Начальное наличие.</summary>
+        </member>
+        <member name="P:Market.ViewModels.ProductForm.Version">
+            <summary>Исходная версия строки.</summary>
+        </member>
+        <member name="T:Market.ViewModels.StockForm">
+            <summary>Поля складского остатка.</summary>
+        </member>
+        <member name="P:Market.ViewModels.StockForm.Address">
+            <summary>Адрес.</summary>
+        </member>
+        <member name="P:Market.ViewModels.StockForm.Quantity">
+            <summary>Свободные единицы.</summary>
+        </member>
+        <member name="P:Market.ViewModels.StockForm.Version">
+            <summary>Исходная версия строки.</summary>
+        </member>
+        <member name="T:Market.ViewModels.DeliveryForm">
+            <summary>Параметры получения заказа.</summary>
+        </member>
+        <member name="P:Market.ViewModels.DeliveryForm.Pickup">
+            <summary>Пункт выдачи.</summary>
+        </member>
+        <member name="P:Market.ViewModels.DeliveryForm.Payment">
+            <summary>Вариант оплаты.</summary>
+        </member>
+        <member name="P:Market.ViewModels.DeliveryForm.Comment">
+            <summary>Комментарий.</summary>
+        </member>
+        <member name="P:Market.ViewModels.DeliveryForm.Quote">
+            <summary>Контрольная сумма состава корзины на экране оформления.</summary>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

@@ -1,0 +1,9 @@
+@model Picture
+@if (Model.Tile is int tile)
+{
+    <div class="picture tile" role="img" aria-label="@Model.Name" style="--x:@(tile % 4);--y:@(tile / 4)"></div>
+}
+else
+{
+    <img class="picture" loading="lazy" src="/Home/Image/@Model.Id" alt="@Model.Name" />
+}

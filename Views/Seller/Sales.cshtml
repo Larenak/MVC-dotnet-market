@@ -1,0 +1,38 @@
+@model List<OrderLine>
+@{ ViewData["Title"] = "Продажи"; }
+<h1>Продажи</h1>
+@if (Model.Count == 0)
+{
+    <section class="empty"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#box"/></svg><h2>Пока нет заказов</h2><a href="/Seller">Мои товары</a></section>
+}
+@foreach (var line in Model)
+{
+    <article class="sale">
+        <div class="pair"><h2>Заказ №@line.OrderId</h2><strong>@line.Order.Status</strong></div>
+        <p>@line.Product.Name · @line.Quantity шт. · @Money(line.UnitPrice * line.Quantity)</p>
+        @foreach (var row in line.Allocations)
+        {
+            <div class="row">
+                <div class="grow"><strong>@row.Stock.Address</strong> · @row.Quantity шт.</div>
+                @if (line.Order.CanEdit && line.Product.Stocks.Any(stock => stock.Id != row.StockId && stock.Quantity > 0))
+                {
+                    <form class="stock-form" method="post" asp-action="Transfer">
+                        <input type="hidden" name="orderId" value="@line.OrderId" />
+                        <input type="hidden" name="productId" value="@line.ProductId" />
+                        <input type="hidden" name="sourceId" value="@row.StockId" />
+                        <label>Другой склад
+                            <select name="destinationId">
+                                @foreach (var stock in line.Product.Stocks.Where(stock => stock.Id != row.StockId && stock.Quantity > 0))
+                                {
+                                    <option value="@stock.Id">@stock.Address · @stock.Quantity шт.</option>
+                                }
+                            </select>
+                        </label>
+                        <label>Перенести, шт.<input type="number" name="quantity" min="1" max="@row.Quantity" value="@row.Quantity" required /></label>
+                        <button class="soft">Перенести</button>
+                    </form>
+                }
+            </div>
+        }
+    </article>
+}

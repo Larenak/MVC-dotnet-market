@@ -1,0 +1,5 @@
+@model (int Id, bool Saved)
+<form method="post" asp-controller="Home" asp-action="Favorite" asp-route-id="@Model.Id" class="favorite">
+    <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+    <button class="@(Model.Saved ? "saved" : "")" aria-pressed="@Model.Saved.ToString().ToLowerInvariant()" aria-label="@(Model.Saved ? "Убрать из избранного" : "В избранное")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#heart"/></svg></button>
+</form>

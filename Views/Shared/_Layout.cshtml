@@ -1,0 +1,68 @@
+@inject CartSummary Cart
+@{
+    bool seller = User.IsInRole(nameof(Seller));
+    bool signed = User.Identity?.IsAuthenticated == true;
+    string controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string action = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    int count = User.IsInRole(nameof(Buyer)) ? (await Cart.GetAsync(User.AccountId())).Values.Sum() : 0;
+    string section = controller == "Home" && action != "Categories" ? "Home" : controller == "Seller" && action != "Sales" ? "Seller" : action is "Categories" or "Sales" ? action : controller;
+}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/images/brand.svg" type="image/svg+xml" />
+    <title>@ViewData["Title"] · NiceWay</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script defer src="~/js/site.js" asp-append-version="true"></script>
+</head>
+<body>
+<header>
+    <div class="wrap top">
+        <a class="brand" href="/" aria-label="NiceWay, главная">
+            <svg viewBox="0 0 42 42" aria-hidden="true"><path fill="currentColor" d="M5 13Q5 9 10 9H32Q37 9 37 13L40 34Q40 40 33 40H9Q2 40 2 34Z"/><path d="M14 13V9a7 7 0 0 1 14 0v4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M13 21c1 10 15 10 16 0" fill="none" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg>NiceWay
+        </a>
+        <a class="btn catalog-link" href="/Home/Categories"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#grid"/></svg>Каталог</a>
+        <form class="search" method="get" action="/" role="search">
+            <input aria-label="Поиск товаров" type="search" name="q" value="@Context.Request.Query["q"]" maxlength="100" placeholder="Найти товары" />
+            <button aria-label="Найти"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#search"/></svg></button>
+        </form>
+        <nav class="shortcuts" aria-label="Быстрые ссылки">
+            <a href="/?saved=true" aria-label="Избранное"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#heart"/></svg><span>Избранное</span></a>
+            <a href="@(seller ? "/Seller/Sales" : "/Orders")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#box"/></svg>@(seller ? "Продажи" : "Заказы")</a>
+            <a href="@(signed ? "/Account/Profile" : "/Account/Login")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#user"/></svg>@(signed ? "Профиль" : "Войти")</a>
+        </nav>
+    </div>
+</header>
+<main class="wrap">
+    @if (TempData["Warning"] is string warning)
+    {
+        <p role="alert" class="warning">@warning</p>
+    }
+    @if (TempData["Notice"] is string notice)
+    {
+        <p role="status" class="notice">@notice</p>
+    }
+    @RenderBody()
+</main>
+<footer>
+    <nav class="bottom" aria-label="Основное меню">
+        <a href="/" class="@(section == "Home" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#home"/></svg>Главная</a>
+        @if (seller)
+        {
+            <a href="/Seller" class="@(section == "Seller" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#grid"/></svg>Товары</a>
+            <a href="/Seller/Sales" class="@(section == "Sales" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#box"/></svg>Продажи</a>
+        }
+        else
+        {
+            <a href="/Home/Categories" class="@(section == "Categories" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#grid"/></svg>Категории</a>
+            <a href="/Cart" class="@(section == "Cart" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#cart"/></svg>Корзина
+                @if (count > 0) { <b class="badge">@count</b> }
+            </a>
+        }
+        <a href="/Account/Profile" class="@(section == "Account" ? "active" : "")"><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#user"/></svg>Профиль</a>
+    </nav>
+</footer>
+</body>
+</html>

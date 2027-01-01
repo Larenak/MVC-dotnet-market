@@ -1,0 +1,24 @@
+@model Product
+@{ ViewData["Title"] = "Склады"; }
+<a href="/Seller">← Мои товары</a>
+<h1>Склады · @Model.Name</h1>
+@foreach (var stock in Model.Stocks.OrderBy(row => row.Id))
+{
+    <div class="row">
+        <form class="stock-form grow" method="post" asp-action="Stock" asp-route-id="@Model.Id" asp-route-stockId="@stock.Id">
+            <input name="version" type="hidden" value="@stock.Version" />
+            <label class="grow">Адрес<input name="address" value="@stock.Address" minlength="3" maxlength="180" required /></label>
+            <label>Свободно, шт.<input type="number" name="quantity" value="@stock.Quantity" min="0" max="1000000" required /></label>
+            <button class="soft">Сохранить</button>
+        </form>
+        <form method="post" asp-action="DeleteStock" asp-route-id="@Model.Id" asp-route-stockId="@stock.Id" data-confirm="Удалить этот склад и его остаток?">
+            <button class="link danger">Удалить</button>
+        </form>
+    </div>
+}
+<h2>Новый склад</h2>
+<form class="stock-form" method="post" asp-action="Stock" asp-route-id="@Model.Id">
+    <label class="grow">Адрес<input name="address" minlength="3" maxlength="180" required /></label>
+    <label>Свободно, шт.<input type="number" name="quantity" min="0" max="1000000" required /></label>
+    <button>Добавить склад</button>
+</form>

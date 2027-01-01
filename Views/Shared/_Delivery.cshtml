@@ -1,0 +1,19 @@
+@model DeliveryForm
+<label>Пункт выдачи
+    <select asp-for="Pickup" required>
+        <option value="">Выберите ПВЗ</option>
+        @foreach (var address in Points)
+        {
+            <option value="@address">@address</option>
+        }
+    </select>
+</label>
+<label>Способ оплаты
+    <select asp-for="Payment" required>
+        @foreach (var method in Payments)
+        {
+            <option value="@method">@method</option>
+        }
+    </select>
+</label>
+<label>Комментарий к заказу<textarea asp-for="Comment" rows="3" maxlength="500" placeholder="Необязательно"></textarea></label>

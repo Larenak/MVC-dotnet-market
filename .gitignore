@@ -1,0 +1,10 @@
+bin/
+obj/
+tmp/
+.vs/
+*.user
+appsettings.json
+appsettings.*.local.json
+*.log
+node_modules/
+output/

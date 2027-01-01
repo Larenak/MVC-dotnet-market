@@ -1,0 +1,11 @@
+@model Credentials
+@{ ViewData["Title"] = "Вход"; }
+<section class="narrow stack">
+    <h1>Вход в NiceWay</h1>
+    <form method="post" class="stack">
+        <div asp-validation-summary="All"></div>
+        <partial name="_Credentials" model="Model" />
+        <button>Войти</button>
+    </form>
+    <a asp-action="Register" asp-route-returnUrl="@ViewData["ReturnUrl"]">Создать аккаунт</a>
+</section>

@@ -1,0 +1,6 @@
+@foreach (var entry in Store.Categories)
+{
+    <a asp-controller="Home" asp-action="Index" asp-route-category="@entry.Key">
+        <span><svg class="icon" aria-hidden="true"><use href="/images/icons.svg#@entry.Value"/></svg></span>@entry.Key
+    </a>
+}

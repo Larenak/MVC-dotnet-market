@@ -1,0 +1,8 @@
+@model ErrorViewModel
+@{ ViewData["Title"] = "Ошибка"; }
+<section class="narrow">
+    <h1>Не удалось выполнить запрос</h1>
+    <p>Проверьте соединение и повторите попытку. Если вы оформляли заказ, проверьте список заказов перед повтором.</p>
+    <a href="/">В каталог</a>
+    <p class="muted">Код запроса @Model.RequestId</p>
+</section>
